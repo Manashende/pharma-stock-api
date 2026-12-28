@@ -1,10 +1,15 @@
 const express = require('express');
 const authRoutes = require('./routes/auth');
+const productRoutes = require('./routes/products');
+const stockRoutes = require('./routes/stock');
+const requireAuth = require('./middleware/auth');
 
 const app = express();
 app.use(express.json());
 
 app.use('/auth', authRoutes);
+app.use('/products', requireAuth, productRoutes);
+app.use(stockRoutes);
 
 app.use((req, res) => res.status(404).json({ error: 'Route not found' }));
 
